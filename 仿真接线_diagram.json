@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "author": "Smart Pet Feeder",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled", "top": -30, "left": 260, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-stepper-motor", "id": "m1", "top": 170, "left": 250, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "rv1", "top": -20, "left": 440, "attrs": { "value": "0.80" } },
+    { "type": "wokwi-potentiometer", "id": "rv2", "top": 90, "left": 440, "attrs": { "value": "0.85" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -20, "left": 560, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 90, "left": 560, "attrs": { "color": "green", "bounce": "0" } },
+    { "type": "wokwi-led", "id": "led1", "top": 180, "left": 445, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 260, "left": 460, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led2", "top": 180, "left": 570, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 260, "left": 585, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "oled:VCC", "esp:3V3", "red", [] ],
+    [ "oled:GND", "esp:GND.1", "black", [] ],
+    [ "oled:SDA", "esp:21", "green", [] ],
+    [ "oled:SCL", "esp:22", "blue", [] ],
+
+    [ "m1:A+", "esp:27", "orange", [] ],
+    [ "m1:A-", "esp:13", "yellow", [] ],
+    [ "m1:B+", "esp:14", "green", [] ],
+    [ "m1:B-", "esp:26", "blue", [] ],
+
+    [ "rv1:VCC", "esp:3V3", "red", [] ],
+    [ "rv1:GND", "esp:GND.1", "black", [] ],
+    [ "rv1:SIG", "esp:34", "purple", [] ],
+
+    [ "rv2:VCC", "esp:3V3", "red", [] ],
+    [ "rv2:GND", "esp:GND.1", "black", [] ],
+    [ "rv2:SIG", "esp:39", "purple", [] ],
+
+    [ "bz1:1", "esp:2", "orange", [] ],
+    [ "bz1:2", "esp:GND.1", "black", [] ],
+
+    [ "btn1:1.l", "esp:4", "green", [] ],
+    [ "btn1:2.l", "esp:3V3", "red", [] ],
+
+    [ "led1:A", "r1:1", "gold", [] ],
+    [ "r1:2", "esp:5", "green", [] ],
+    [ "led1:C", "esp:GND.1", "black", [] ],
+
+    [ "led2:A", "r2:1", "gold", [] ],
+    [ "r2:2", "esp:18", "red", [] ],
+    [ "led2:C", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
